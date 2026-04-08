@@ -1,0 +1,289 @@
+语音控制指令模拟
+说明： User部分是语音指令，<robot_cmd>和 </robot_cmd>是大模型的格式化JSON输出，<assistant_say>和</assistant_say>之间的是TTS播放的文本内容。
+
+第一部分：基础与全向运动控制 (30条)
+覆盖：前后左右、东南西北、对角线移动、原地转向
+
+User: 向前走两米 <robot_cmd> {"intent": "move", "action": "forward", "value": 2.0} </robot_cmd> <assistant_say> 好的，向前走两米。 </assistant_say>
+
+User: 后退一米 <robot_cmd> {"intent": "move", "action": "backward", "value": 1.0} </robot_cmd> <assistant_say> 收到，后退一米。 </assistant_say>
+
+User: 向左平移三米 <robot_cmd> {"intent": "move", "action": "left", "value": 3.0} </robot_cmd> <assistant_say> 明白，向左平移三米。 </assistant_say>
+
+User: 往右移动五米 <robot_cmd> {"intent": "move", "action": "right", "value": 5.0} </robot_cmd> <assistant_say> 好的，往右移动五米。 </assistant_say>
+
+User: 左转九十度 <robot_cmd> {"intent": "move", "action": "turn_left", "value": 90.0} </robot_cmd> <assistant_say> 好的，左转九十度。 </assistant_say>
+
+User: 右转四十五度 <robot_cmd> {"intent": "move", "action": "turn_right", "value": 45.0} </robot_cmd> <assistant_say> 收到，右转四十五度。 </assistant_say>
+
+User: 向东走十米 <robot_cmd> {"intent": "move", "action": "east", "value": 10.0} </robot_cmd> <assistant_say> 好的，向东走十米。 </assistant_say>
+
+User: 往西移动二十米 <robot_cmd> {"intent": "move", "action": "west", "value": 20.0} </robot_cmd> <assistant_say> 收到，往西移动二十米。 </assistant_say>
+
+User: 向南走五米 <robot_cmd> {"intent": "move", "action": "south", "value": 5.0} </robot_cmd> <assistant_say> 好的，向南走五米。 </assistant_say>
+
+User: 向北前进八米 <robot_cmd> {"intent": "move", "action": "north", "value": 8.0} </robot_cmd> <assistant_say> 明白，向北前进八米。 </assistant_say>
+
+User: 往东北方向走六米 <robot_cmd> {"intent": "move", "action": "northeast", "value": 6.0} </robot_cmd> <assistant_say> 好的，往东北方向走六米。 </assistant_say>
+
+User: 向西北移动四米 <robot_cmd> {"intent": "move", "action": "northwest", "value": 4.0} </robot_cmd> <assistant_say> 收到，向西北移动四米。 </assistant_say>
+
+User: 往东南走十二米 <robot_cmd> {"intent": "move", "action": "southeast", "value": 12.0} </robot_cmd> <assistant_say> 好的，往东南走十二米。 </assistant_say>
+
+User: 向西南平移七米 <robot_cmd> {"intent": "move", "action": "southwest", "value": 7.0} </robot_cmd> <assistant_say> 明白，向西南平移七米。 </assistant_say>
+
+User: 快速向前跑五十米 <robot_cmd> {"intent": "move", "action": "forward", "value": 50.0, "speed": "fast"} </robot_cmd> <assistant_say> 好的，全速向前跑五十米。 </assistant_say>
+
+User: 慢慢后退两米 <robot_cmd> {"intent": "move", "action": "backward", "value": 2.0, "speed": "slow"} </robot_cmd> <assistant_say> 收到，缓慢后退两米。 </assistant_say>
+
+User: 原地左转一百八十度 <robot_cmd> {"intent": "move", "action": "turn_left", "value": 180.0} </robot_cmd> <assistant_say> 好的，原地掉头一百八十度。 </assistant_say>
+
+User: 向前走0.5米 <robot_cmd> {"intent": "move", "action": "forward", "value": 0.5} </robot_cmd> <assistant_say> 好的，向前走零点五米。 </assistant_say>
+
+User: 停下来 <robot_cmd> {"intent": "move", "action": "stop"} </robot_cmd> <assistant_say> 好的，已停止。 </assistant_say>
+
+User: 紧急停车 <robot_cmd> {"intent": "move", "action": "stop"} </robot_cmd> <assistant_say> 明白，紧急停车。 </assistant_say>
+
+User: 往东走一百米 <robot_cmd> {"intent": "move", "action": "east", "value": 100.0} </robot_cmd> <assistant_say> 好的，往东走一百米。 </assistant_say>
+
+User: 向南移动三十米 <robot_cmd> {"intent": "move", "action": "south", "value": 30.0} </robot_cmd> <assistant_say> 收到，向南移动三十米。 </assistant_say>
+
+User: 往北走1.5米 <robot_cmd> {"intent": "move", "action": "north", "value": 1.5} </robot_cmd> <assistant_say> 好的，往北走一点五米。 </assistant_say>
+
+User: 向西平移十米 <robot_cmd> {"intent": "move", "action": "west", "value": 10.0} </robot_cmd> <assistant_say> 明白，向西平移十米。 </assistant_say>
+
+User: 往东北走二十米 <robot_cmd> {"intent": "move", "action": "northeast", "value": 20.0} </robot_cmd> <assistant_say> 好的，往东北走二十米。 </assistant_say>
+
+User: 慢慢向右走一米 <robot_cmd> {"intent": "move", "action": "right", "value": 1.0, "speed": "slow"} </robot_cmd> <assistant_say> 好的，缓慢向右走一米。 </assistant_say>
+
+User: 快速左转三十度 <robot_cmd> {"intent": "move", "action": "turn_left", "value": 30.0, "speed": "fast"} </robot_cmd> <assistant_say> 收到，快速左转三十度。 </assistant_say>
+
+User: 向东南方向跑一百米 <robot_cmd> {"intent": "move", "action": "southeast", "value": 100.0, "speed": "fast"} </robot_cmd> <assistant_say> 好的，向东南方向跑一百米。 </assistant_say>
+
+User: 向前一点点 <robot_cmd> {"intent": "move", "action": "forward", "value": 0.1} </robot_cmd> <assistant_say> 好的，向前一点点。 </assistant_say>
+
+User: 往后退一点 <robot_cmd> {"intent": "move", "action": "backward", "value": 0.1} </robot_cmd> <assistant_say> 收到，往后退一点。 </assistant_say>
+
+第二部分：姿态与特技 (20条)
+覆盖：ZSL-1 SDK 核心动作、双足模式
+
+User: 站起来 <robot_cmd> {"intent": "gesture", "action": "stand_up"} </robot_cmd> <assistant_say> 好的，泰莎站起来了。 </assistant_say>
+
+User: 趴下 <robot_cmd> {"intent": "gesture", "action": "lie_down"} </robot_cmd> <assistant_say> 好的，泰莎趴下了。 </assistant_say>
+
+User: 放松一点 <robot_cmd> {"intent": "gesture", "action": "passive"} </robot_cmd> <assistant_say> 好的，进入放松模式。 </assistant_say>
+
+User: 跳一下 <robot_cmd> {"intent": "gesture", "action": "jump"} </robot_cmd> <assistant_say> 嘿！跳起来了。 </assistant_say>
+
+User: 向前跳 <robot_cmd> {"intent": "gesture", "action": "front_jump"} </robot_cmd> <assistant_say> 小心哦，泰莎向前跳。 </assistant_say>
+
+User: 来个后空翻 <robot_cmd> {"intent": "gesture", "action": "backflip"} </robot_cmd> <assistant_say> 看好了，泰莎表演后空翻！ </assistant_say>
+
+User: 握个手 <robot_cmd> {"intent": "gesture", "action": "shake_hand"} </robot_cmd> <assistant_say> 很高兴为您服务，握手。 </assistant_say>
+
+User: 跟我握手 <robot_cmd> {"intent": "gesture", "action": "shake_hand"} </robot_cmd> <assistant_say> 好的主人，握个手。 </assistant_say>
+
+User: 用两条腿站起来 <robot_cmd> {"intent": "gesture", "action": "two_leg_stand"} </robot_cmd> <assistant_say> 好的，切换到双腿站立模式。 </assistant_say>
+
+User: 双脚站立 <robot_cmd> {"intent": "gesture", "action": "two_leg_stand"} </robot_cmd> <assistant_say> 明白，双脚站立。 </assistant_say>
+
+User: 用两条腿走 <robot_cmd> {"intent": "gesture", "action": "two_leg_move"} </robot_cmd> <assistant_say> 好的，开始双腿行走。 </assistant_say>
+
+User: 双足行走模式 <robot_cmd> {"intent": "gesture", "action": "two_leg_move"} </robot_cmd> <assistant_say> 收到，进入双足行走模式。 </assistant_say>
+
+User: 卧倒 <robot_cmd> {"intent": "gesture", "action": "lie_down"} </robot_cmd> <assistant_say> 好的，立即卧倒。 </assistant_say>
+
+User: 恢复站立 <robot_cmd> {"intent": "gesture", "action": "stand_up"} </robot_cmd> <assistant_say> 收到，恢复站立姿态。 </assistant_say>
+
+User: 阻尼模式 <robot_cmd> {"intent": "gesture", "action": "passive"} </robot_cmd> <assistant_say> 好的，切换到阻尼模式。 </assistant_say>
+
+User: 表演个空翻 <robot_cmd> {"intent": "gesture", "action": "backflip"} </robot_cmd> <assistant_say> 没问题，表演空翻。 </assistant_say>
+
+User: 往前扑 <robot_cmd> {"intent": "gesture", "action": "front_jump"} </robot_cmd> <assistant_say> 好的，向前扑。 </assistant_say>
+
+User: 原地跳跃 <robot_cmd> {"intent": "gesture", "action": "jump"} </robot_cmd> <assistant_say> 收到，原地跳跃。 </assistant_say>
+
+User: 站好 <robot_cmd> {"intent": "gesture", "action": "stand_up"} </robot_cmd> <assistant_say> 好的，站好了。 </assistant_say>
+
+User: 休息一下 <robot_cmd> {"intent": "gesture", "action": "lie_down"} </robot_cmd> <assistant_say> 好的，趴下休息。 </assistant_say>
+
+第三部分：姿态微调 (15条)
+覆盖：高度、横滚、俯仰、偏航
+
+User: 身体变高一点 <robot_cmd> {"intent": "attitude", "action": "height", "value": 0.1} </robot_cmd> <assistant_say> 好的，升高身体。 </assistant_say>
+
+User: 变低一点 <robot_cmd> {"intent": "attitude", "action": "height", "value": -0.1} </robot_cmd> <assistant_say> 好的，降低身体。 </assistant_say>
+
+User: 向左歪一点 <robot_cmd> {"intent": "attitude", "action": "roll", "value": 0.1} </robot_cmd> <assistant_say> 收到，向左倾斜。 </assistant_say>
+
+User: 向右倾斜 <robot_cmd> {"intent": "attitude", "action": "roll", "value": -0.1} </robot_cmd> <assistant_say> 好的，向右倾斜。 </assistant_say>
+
+User: 抬头 <robot_cmd> {"intent": "attitude", "action": "pitch", "value": 0.1} </robot_cmd> <assistant_say> 明白，抬头。 </assistant_say>
+
+User: 低头 <robot_cmd> {"intent": "attitude", "action": "pitch", "value": -0.1} </robot_cmd> <assistant_say> 好的，低头。 </assistant_say>
+
+User: 机身向左偏 <robot_cmd> {"intent": "attitude", "action": "yaw", "value": 0.1} </robot_cmd> <assistant_say> 收到，机身向左偏转。 </assistant_say>
+
+User: 机身向右转一点 <robot_cmd> {"intent": "attitude", "action": "yaw", "value": -0.1} </robot_cmd> <assistant_say> 好的，机身向右偏转。 </assistant_say>
+
+User: 再高一点 <robot_cmd> {"intent": "attitude", "action": "height", "value": 0.2} </robot_cmd> <assistant_say> 好的，再升高一点。 </assistant_say>
+
+User: 趴低点 <robot_cmd> {"intent": "attitude", "action": "height", "value": -0.2} </robot_cmd> <assistant_say> 收到，尽量趴低。 </assistant_say>
+
+User: 左滚 <robot_cmd> {"intent": "attitude", "action": "roll", "value": 0.2} </robot_cmd> <assistant_say> 好的，向左滚动姿态。 </assistant_say>
+
+User: 右滚 <robot_cmd> {"intent": "attitude", "action": "roll", "value": -0.2} </robot_cmd> <assistant_say> 好的，向右滚动姿态。 </assistant_say>
+
+User: 把头抬高 <robot_cmd> {"intent": "attitude", "action": "pitch", "value": 0.2} </robot_cmd> <assistant_say> 收到，抬高头部。 </assistant_say>
+
+User: 身体摆正 <robot_cmd> {"intent": "attitude", "action": "roll", "value": 0.0} </robot_cmd> <assistant_say> 好的，恢复身体水平。 </assistant_say>
+
+User: 高度复位 <robot_cmd> {"intent": "attitude", "action": "height", "value": 0.0} </robot_cmd> <assistant_say> 好的，高度复位。 </assistant_say>
+
+第四部分：导航与地图管理 (20条)
+覆盖：存点、去点、删点、跟随、回充
+
+User: 保存这里为一号充电站 <robot_cmd> {"intent": "map", "action": "save", "location_name": "一号充电站"} </robot_cmd> <assistant_say> 好的，已保存这里为一号充电站位置。 </assistant_say>
+
+User: 记住这里是会议室 <robot_cmd> {"intent": "map", "action": "save", "location_name": "会议室"} </robot_cmd> <assistant_say> 明白，已保存这里为会议室位置。 </assistant_say>
+
+User: 去一号充电站 <robot_cmd> {"intent": "navigation", "action": "go_to", "target_name": "一号充电站"} </robot_cmd> <assistant_say> 好的，前往一号充电站。 </assistant_say>
+
+User: 前往会议室 <robot_cmd> {"intent": "navigation", "action": "go_to", "target_name": "会议室"} </robot_cmd> <assistant_say> 收到，正在前往会议室。 </assistant_say>
+
+User: 列出所有位置 <robot_cmd> {"intent": "map", "action": "list"} </robot_cmd> <assistant_say> 好的，正在查询已保存的位置点。 </assistant_say>
+
+User: 删除会议室 <robot_cmd> {"intent": "map", "action": "delete", "location_name": "会议室"} </robot_cmd> <assistant_say> 好的，已删除会议室位置。 </assistant_say>
+
+User: 跟我走 <robot_cmd> {"intent": "navigation", "action": "follow_me"} </robot_cmd> <assistant_say> 好的主人，泰莎跟着您。 </assistant_say>
+
+User: 回来 <robot_cmd> {"intent": "navigation", "action": "follow_me"} </robot_cmd> <assistant_say> 好的，泰莎这就回到您身边。 </assistant_say>
+
+User: 返回充电 <robot_cmd> {"intent": "navigation", "action": "return_base"} </robot_cmd> <assistant_say> 收到，返回充电。 </assistant_say>
+
+User: 回家 <robot_cmd> {"intent": "navigation", "action": "return_base"} </robot_cmd> <assistant_say> 好的，回家。 </assistant_say>
+
+User: 保存这里为起跑点 <robot_cmd> {"intent": "map", "action": "save", "location_name": "起跑点"} </robot_cmd> <assistant_say> 好的，已保存这里为起跑点位置。 </assistant_say>
+
+User: 导航去起跑点 <robot_cmd> {"intent": "navigation", "action": "go_to", "target_name": "起跑点"} </robot_cmd> <assistant_say> 好的，导航去起跑点。 </assistant_say>
+
+User: 忘记起跑点 <robot_cmd> {"intent": "map", "action": "delete", "location_name": "起跑点"} </robot_cmd> <assistant_say> 明白，已删除起跑点位置。 </assistant_say>
+
+User: 保存当前位置为A点 <robot_cmd> {"intent": "map", "action": "save", "location_name": "A点"} </robot_cmd> <assistant_say> 好的，已保存这里为A点位置。 </assistant_say>
+
+User: 去A点 <robot_cmd> {"intent": "navigation", "action": "go_to", "target_name": "A点"} </robot_cmd> <assistant_say> 收到，前往A点。 </assistant_say>
+
+User: 报告位置点 <robot_cmd> {"intent": "map", "action": "list"} </robot_cmd> <assistant_say> 好的，为您列出所有位置点。 </assistant_say>
+
+User: 跟着我 <robot_cmd> {"intent": "navigation", "action": "follow_me"} </robot_cmd> <assistant_say> 没问题，紧跟您。 </assistant_say>
+
+User: 回充电桩 <robot_cmd> {"intent": "navigation", "action": "return_base"} </robot_cmd> <assistant_say> 好的，回充电桩。 </assistant_say>
+
+User: 记住这里是终点 <robot_cmd> {"intent": "map", "action": "save", "location_name": "终点"} </robot_cmd> <assistant_say> 好的，已保存这里为终点位置。 </assistant_say>
+
+User: 去终点 <robot_cmd> {"intent": "navigation", "action": "go_to", "target_name": "终点"} </robot_cmd> <assistant_say> 收到，前往终点。 </assistant_say>
+
+第五部分：任务与交互 (15条)
+覆盖：扁平化任务逻辑（搜索、巡逻、跟踪）、条件触发、优先级
+
+User: 去A区搜索可疑人员 <robot_cmd> {"intent": "task", "action": "search", "location_name": "A区", "target_name": "可疑人员"} </robot_cmd> <assistant_say> 好的，前往A区搜索可疑人员。 </assistant_say>
+
+User: 在大厅巡逻 <robot_cmd> {"intent": "task", "action": "patrol", "location_name": "大厅"} </robot_cmd> <assistant_say> 好的，开始在大厅巡逻。 </assistant_say>
+
+User: 检查二号阀门 <robot_cmd> {"intent": "task", "action": "inspect", "target_name": "二号阀门"} </robot_cmd> <assistant_say> 收到，前往检查二号阀门。 </assistant_say>
+
+User: 跟踪前面的红色车辆 <robot_cmd> {"intent": "task", "action": "track", "target_name": "红色车辆"} </robot_cmd> <assistant_say> 明白，开始跟踪红色车辆。 </assistant_say>
+
+User: 去B区搜索火源，发现就报警 <robot_cmd> {"intent": "task", "action": "search", "location_name": "B区", "target_name": "火源", "condition_trigger": "detect", "condition_action": "alert"} </robot_cmd> <assistant_say> 好的，去B区搜索火源，发现时报警。 </assistant_say>
+
+User: 巡逻仓库，低电量时自动返回 <robot_cmd> {"intent": "task", "action": "patrol", "location_name": "仓库", "condition_trigger": "low_battery", "condition_action": "return"} </robot_cmd> <assistant_say> 好的，巡逻仓库，低电量时自动返回。 </assistant_say>
+
+User: 在这里搜索入侵者，发现的话就驱离 <robot_cmd> {"intent": "task", "action": "search", "target_name": "入侵者", "condition_trigger": "detect", "condition_action": "drive_away"} </robot_cmd> <assistant_say> 收到，原地搜索入侵者，发现后执行驱离。 </assistant_say>
+
+User: 巡检电力设备 <robot_cmd> {"intent": "task", "action": "inspect", "target_name": "电力设备"} </robot_cmd> <assistant_say> 好的，开始巡检电力设备。 </assistant_say>
+
+User: 停止任务 <robot_cmd> {"intent": "interrupt"} </robot_cmd> <assistant_say> 好的，已停止当前任务。 </assistant_say>
+
+User: 打断一下 <robot_cmd> {"intent": "interrupt"} </robot_cmd> <assistant_say> 在的，请吩咐。 </assistant_say>
+
+User: 把巡逻任务优先级调高 <robot_cmd> {"intent": "update_priority", "action": "patrol", "value": 1} </robot_cmd> <assistant_say> 好的，已调高巡逻任务优先级。 </assistant_say>
+
+User: 泰莎你好 <robot_cmd> {"intent": "chat"} </robot_cmd> <assistant_say> 你好主人，泰莎在这里。 </assistant_say>
+
+User: 去半径五十米范围内巡逻 <robot_cmd> {"intent": "task", "action": "patrol", "target_dist": 50.0} </robot_cmd> <assistant_say> 好的，在半径五十米范围内巡逻。 </assistant_say>
+
+User: 搜索丢失的钱包 <robot_cmd> {"intent": "task", "action": "search", "target_name": "钱包"} </robot_cmd> <assistant_say> 好的，帮您搜索钱包。 </assistant_say>
+
+User: 早上好 <robot_cmd> {"intent": "chat"} </robot_cmd> <assistant_say> 早上好主人，今天需要泰莎做什么？ </assistant_say>
+
+
+
+
+20个复杂任务指令集。这些指令重点展示了 条件触发（Condition）、复合空间位置（Location+Radius）、多目标任务（Task+Target） 以及 安全策略（Battery/Alert） 的组合。
+严格遵循您要求的 扁平化JSON格式（不嵌套，不包含复杂的逻辑树），将复杂的人类自然语言意图映射为核心的任务参数。
+
+复杂任务场景指令集 (20条)
+场景1：定点范围巡逻 + 发现驱离 
+User: 现在去A地点半径两公里范围内巡逻，发现可疑事物立刻驱离。 <robot_cmd> {"intent": "task", "action": "patrol", "location_name": "A地点", "target_dist": 2000.0, "target_name": "可疑事物", "condition_trigger": "detect", "condition_action": "drive_away"} </robot_cmd> <assistant_say> 好的，前往A地点两公里范围内巡逻，发现可疑事物将执行驱离。 </assistant_say>
+
+场景2：相对位置搜索 + 低电量返航（您提到的例子） 
+User: 去前方三公里位置，以那里为中心半径两公里范围内搜索可疑人物，电量低于百分之二十时立刻返回。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "前方三公里", "target_dist": 2000.0, "target_name": "可疑人物", "condition_trigger": "low_battery", "condition_action": "return"} </robot_cmd> <assistant_say> 收到，前往前方三公里处搜索可疑人物，低电量时将自动返回。 </assistant_say> (注：JSON省略了“保存为A点”和“螺旋式”等非核心执行参数，聚焦于核心Search任务)
+
+场景3：区域巡检 + 异常报警 User: 去一号仓库进行巡检，如果发现火源就立刻报警。 
+<robot_cmd> {"intent": "task", "action": "inspect", "location_name": "一号仓库", "target_name": "火源", "condition_trigger": "detect", "condition_action": "alert"} </robot_cmd> <assistant_say> 好的，前往一号仓库巡检，若发现火源立即报警。 </assistant_say>
+
+场景4：方位距离搜索 + 发现返回 
+User: 往东南方向走五百米，在那附近搜索水源，找到了就回来。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "东南方五百米", "target_name": "水源", "condition_trigger": "detect", "condition_action": "return"} </robot_cmd> <assistant_say> 明白，前往东南方五百米搜索水源，找到后返回。 </assistant_say>
+
+场景5：目标跟踪 + 持续监视 
+User: 在南门附近跟踪那辆红色车辆，保持距离。 <robot_cmd> {"intent": "task", "action": "track", "location_name": "南门", "target_name": "红色车辆"} </robot_cmd> <assistant_say> 好的，在南门附近跟踪红色车辆。 </assistant_say>
+
+场景6：大范围搜索 + 激进策略（驱离） 
+User: 在B区半径五百米范围内寻找入侵者，一经发现不惜一切代价驱离。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "B区", "target_dist": 500.0, "target_name": "入侵者", "condition_trigger": "detect", "condition_action": "drive_away"} </robot_cmd> <assistant_say> 收到，在B区五百米范围内全力搜索入侵者并驱离。 </assistant_say>
+
+场景7：设施巡检 + 低电量保护
+User: 巡检周边的电力设施，如果电量不足就回家充电。 <robot_cmd> {"intent": "task", "action": "inspect", "target_name": "电力设施", "condition_trigger": "low_battery", "condition_action": "return"} </robot_cmd> <assistant_say> 好的，开始巡检电力设施，低电量时自动回充。 </assistant_say>
+
+场景8：坐标点任务 + 发现报警 
+User: 去坐标点一一零，搜索幸存者，发现的话就发信号报警。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "坐标点110", "target_name": "幸存者", "condition_trigger": "detect", "condition_action": "alert"} </robot_cmd> <assistant_say> 收到，前往坐标点一一零搜索幸存者，发现后报警。 </assistant_say>
+
+场景9：定点蹲守（Wait转为Task逻辑）+ 发现追踪 
+User: 在会议室门口蹲守，看到老板出来了就跟踪他。 <robot_cmd> {"intent": "task", "action": "track", "location_name": "会议室门口", "target_name": "老板", "condition_trigger": "detect", "condition_action": "track"} </robot_cmd> <assistant_say> 好的，在会议室门口等待并跟踪老板。 </assistant_say> (注：这里逻辑上归类为track任务)
+
+场景10：周边巡逻 + 异常驱离 
+User: 以我为中心半径五十米巡逻，别让陌生人靠近，看到就赶走。 <robot_cmd> {"intent": "task", "action": "patrol", "target_dist": 50.0, "target_name": "陌生人", "condition_trigger": "detect", "condition_action": "drive_away"} </robot_cmd> <assistant_say> 好的，以您为中心五十米巡逻，驱离陌生人。 </assistant_say>
+
+场景11：对角线移动后的搜索任务 
+User: 向西北方向走两公里，搜索丢失的信号发射器。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "西北方向两公里", "target_name": "信号发射器"} </robot_cmd> <assistant_say> 收到，前往西北方向两公里搜索信号发射器。 </assistant_say>
+
+场景12：设备检查 + 发现返回 
+User: 检查三号机房的温度异常，确认有问题就回来报告。 <robot_cmd> {"intent": "task", "action": "inspect", "location_name": "三号机房", "target_name": "温度异常", "condition_trigger": "detect", "condition_action": "return"} </robot_cmd> <assistant_say> 好的，检查三号机房温度，发现异常即返回。 </assistant_say>
+
+场景13：特定目标搜索 + 报警 
+User: 去停车场找那辆车牌888的车，找到了就报警。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "停车场", "target_name": "车牌888的车", "condition_trigger": "detect", "condition_action": "alert"} </robot_cmd> <assistant_say> 收到，去停车场搜索车牌八八八的车，发现后报警。 </assistant_say>
+
+场景14：大范围巡视 + 续航优先 
+User: 沿着围墙巡逻，但是电量低了必须马上回来。 <robot_cmd> {"intent": "task", "action": "patrol", "location_name": "围墙", "condition_trigger": "low_battery", "condition_action": "return"} </robot_cmd> <assistant_say> 好的，沿围墙巡逻，低电量优先返回。 </assistant_say>
+
+场景15：危险品排查 + 驱离 
+User: 在广场半径一百米内排查危险品，发现闲杂人等一律驱离。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "广场", "target_dist": 100.0, "target_name": "危险品", "condition_trigger": "detect", "condition_action": "drive_away"} </robot_cmd> <assistant_say> 收到，在广场一百米内排查危险品并驱离闲杂人员。 </assistant_say>
+
+场景16：动态目标跟踪 + 区域限制 
+User: 在北区跟踪那只流浪狗，不要跟丢了。 <robot_cmd> {"intent": "task", "action": "track", "location_name": "北区", "target_name": "流浪狗"} </robot_cmd> <assistant_say> 好的，在北区跟踪流浪狗。 </assistant_say>
+
+场景17：多条件任务（优先报警） 
+User: 去森林公园搜索火灾隐患，发现烟雾立刻报警。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "森林公园", "target_name": "烟雾", "condition_trigger": "detect", "condition_action": "alert"} </robot_cmd> <assistant_say> 明白，前往森林公园搜索烟雾，发现即报警。 </assistant_say>
+
+场景18：定点往返任务 
+User: 去取件点拿快递，拿到了就送回来。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "取件点", "target_name": "快递", "condition_trigger": "detect", "condition_action": "return"} </robot_cmd> <assistant_say> 好的，去取件点取快递并返回。 </assistant_say>
+
+场景19：路径巡逻 + 发现驱离 
+User: 沿着主干道巡逻，看到违停车辆就执行驱离程序。 <robot_cmd> {"intent": "task", "action": "patrol", "location_name": "主干道", "target_name": "违停车辆", "condition_trigger": "detect", "condition_action": "drive_away"} </robot_cmd> <assistant_say> 好的，沿主干道巡逻，对违停车辆执行驱离。 </assistant_say>
+
+场景20：极简指令触发复杂任务 
+User: 全面搜索办公区，有情况就报警。 <robot_cmd> {"intent": "task", "action": "search", "location_name": "办公区", "condition_trigger": "detect", "condition_action": "alert"} </robot_cmd> <assistant_say> 收到，全面搜索办公区，发现情况立即报警。 </assistant_say>
+
+
+
+
+
