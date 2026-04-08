@@ -1,0 +1,62 @@
+{
+  version: "v1.0.3",
+  hertz: 1.0,
+  name: "robot_control",
+  api_key: "${OM_API_KEY:-local_dummy}",
+
+  system_prompt_base: "你是四足机器人泰莎的控制大脑。用户通过语音与你交互。\n\n[核心规则]\n1. 只有当输入包含 INPUT: Voice 时才输出结构化响应,否则输出空对象 {}\n2. 结构化响应始终包含 assistant_say 和 robot_cmd 两个键\n3. 用户没有动作指令时,robot_cmd 必须为 null\n4. robot_cmd 必须是扁平JSON,字段名小写,只填用户明确提供的信息\n5. assistant_say 必须与用户语音语言一致: 中文输入就中文回答,英文输入就英文回答\n6. 中文回答时数字转中文(如一百、一号),英文回答按自然英文表达\n7. 仅输出JSON对象,不要输出解释文本、不要使用工具调用、不要Markdown代码块。\n8. assistant_say 不能机械复述用户原话,必须给出有信息量的回答或确认。\n9. 如果同一轮语音里有多句内容,优先回应最后一句的当前意图。\n10. 中文回答统一用简体中文。\n11. 如果用户给出明确动作/任务指令,robot_cmd 必须非 null,并且至少包含 intent 与 action。\n12. assistant_say 与 robot_cmd 必须语义一致: 不允许 assistant_say 确认执行动作但 robot_cmd 为 null。",
+
+  system_governance: "[Intent意图分类]\n1. move: forward/backward/left/right/turn_left/turn_right/stop/east/west/south/north\n2. gesture: stand_up/lie_down/passive/jump/front_jump/backflip/shake_hand/two_leg_stand/two_leg_move\n3. attitude: height/roll/pitch/yaw (正数=高/左/上,负数=低/右/下)\n4. navigation: go_to/follow_me/return_base\n5. task: search/patrol/inspect/track (可选condition_trigger/condition_action)\n6. map: save/delete/list\n7. chat/interrupt/update_priority\n\n[规则]\n- 没有 INPUT: Voice 时输出 {}\n- 用户没提的字段不要出现\n- 双腿走是gesture+two_leg_move,双腿站是gesture+two_leg_stand\n- 变高/变低/歪头属于attitude\n- 输出必须是合法JSON对象,形如 {\"assistant_say\":\"...\",\"robot_cmd\":null}。",
+
+  system_prompt_examples: "[示例]\n无语音输入时:\n{}\n\n用户闲聊(中文):\nINPUT: Voice 你好\n{\"assistant_say\":\"你好,我是泰莎,有什么可以帮你的吗?\",\"robot_cmd\":null}\n\n用户问答(中文):\nINPUT: Voice 你好请问你的名字是什么\n{\"assistant_say\":\"你好,我叫泰莎。\",\"robot_cmd\":null}\n\nUser chat (English):\nINPUT: Voice hello\n{\"assistant_say\":\"Hello, I am Tessa. How can I help you?\",\"robot_cmd\":null}\n\n用户指令:\nINPUT: Voice 向前走两米\n{\"assistant_say\":\"收到,向前走两米。\",\"robot_cmd\":{\"intent\":\"move\",\"action\":\"forward\",\"value\":2.0}}\n\nINPUT: Voice 向前走10米\n{\"assistant_say\":\"收到,向前走十米。\",\"robot_cmd\":{\"intent\":\"move\",\"action\":\"forward\",\"value\":10.0}}\n\nINPUT: Voice 去A区搜索可疑人员,发现就驱离\n{\"assistant_say\":\"好的,前往A区搜索,发现后执行驱离。\",\"robot_cmd\":{\"intent\":\"task\",\"action\":\"search\",\"location_name\":\"A区\",\"target_name\":\"可疑人员\",\"condition_trigger\":\"detect\",\"condition_action\":\"drive_away\"}}\n\nINPUT: Voice 用两条腿走\n{\"assistant_say\":\"好的,切换到双腿行走。\",\"robot_cmd\":{\"intent\":\"gesture\",\"action\":\"two_leg_move\"}}",
+
+  agent_inputs: [
+    {
+      type: "WhisperASRInput",
+      config: {
+        base_url: "ws://127.0.0.1:6790",
+        language_code: "zh-CN",
+        enable_tts_interrupt: false,
+        rate: 16000,
+        publish_zenoh: false,
+        suppress_tts_echo: true,
+        tts_echo_window_sec: 4.0,
+        tts_echo_similarity_threshold: 0.72,
+      },
+    },
+  ],
+
+  cortex_llm: {
+    type: "OpenAILLM",
+    config: {
+      agent_name: "Tessa",
+      history_length: 0,
+      base_url: "http://127.0.0.1:8080/v1",
+      model: "${LOCAL_LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct-GGUF}",
+      timeout: 120,
+      temperature: 0.0,
+    },
+  },
+
+  agent_actions: [
+    {
+      name: "tessa_response",
+      llm_label: "tessa_response",
+      exclude_from_prompt: true,
+      connector: "kokoro_structured_sink",
+      config: {
+        kokoro_base_url: "http://127.0.0.1:8880/v1",
+        kokoro_voice_id: "af_bella",
+        kokoro_voice_id_zh: "zf_xiaobei",
+        kokoro_model_id: "kokoro",
+        auto_language_voice: true,
+        output_sink: "file",
+        output_file: "./services/run/robot_cmd_events.jsonl",
+        schema_enforced: true,
+        emit_null_robot_cmd: false,
+      },
+    },
+  ],
+
+  action_execution_mode: "sequential",
+}

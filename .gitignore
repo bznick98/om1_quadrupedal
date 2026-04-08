@@ -1,0 +1,25 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local virtual environments
+.venv/
+.venv_*/
+.venv_runtime/
+
+# Runtime artifacts
+services/logs/*.log
+services/run/*.pid
+services/run/robot_cmd_events.jsonl
+
+# Local service build/model outputs
+services/llama.cpp/build/
+services/llama.cpp/models/
+services/whisper.cpp/build/
+services/whisper.cpp/models/
+services/kokoro/Kokoro-FastAPI/.venv/
+services/kokoro/models/
+services/kokoro/voices/
+
+# Misc
+.DS_Store

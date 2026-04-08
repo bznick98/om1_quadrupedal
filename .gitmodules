@@ -1,0 +1,3 @@
+[submodule "om1"]
+	path = om1
+	url = https://github.com/OpenMindAGI/OM1.git

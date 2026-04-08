@@ -1,0 +1,5 @@
+{"timestamp": "2026-02-28T19:06:11.225928+00:00", "type": "schema_error", "error": "robot_cmd must include intent and action when not null", "raw": "{'assistant_say': '我們先前往台南街路', 'robot_cmd': {'intent': 'navigation', 'location_name': '台南', 'condition_action': 'drive_away'}}"}
+{"timestamp": "2026-02-28T19:06:43.757139+00:00", "type": "schema_error", "error": "failed to parse action payload as object", "raw": "[]"}
+{"timestamp": "2026-03-01T20:40:35.439614+00:00", "type": "schema_error", "error": "failed to parse action payload as object", "raw": "[]"}
+{"timestamp": "2026-03-01T21:22:07.531692+00:00", "type": "schema_error", "error": "robot_cmd must be null or object", "raw": "{'assistant_say': '用两条腿走', 'robot_cmd': 'gesture+two_leg_move'}"}
+{"timestamp": "2026-03-02T04:17:21.891828+00:00", "type": "robot_cmd", "assistant_say": "收到,向前走二十米。", "robot_cmd": {"intent": "move", "action": "forward", "value": 20.0}}
